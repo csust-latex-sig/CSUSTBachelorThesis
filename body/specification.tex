@@ -249,6 +249,18 @@ F_{n}=\left\lfloor \dfrac{1}{\sqrt{5}}\left( \dfrac{\sqrt{5}+1}{2}\right) ^{n}+\
 
 关于 \LaTeX{} 公式更详细的介绍参见 \href{https://zhuanlan.zhihu.com/p/110756681}{\LaTeX{}公式篇}。
 
+\verb!\[...\]! 生成的行间公式不带编号。需要自动编号时，可使用 \verb!equation! 环境；多行公式可使用 \verb!align! 环境，并用 \verb!&! 指定对齐位置。正文中的公式按一级标题编号，例如“1-1”。使用 \verb!\label! 定义标签，再用 \verb!\eqref! 引用；不需要编号的公式行可加 \verb!\nonumber!：
+
+\begin{lstlisting}
+\begin{align}
+    F_{n+2} &= F_{n+1} + F_n \nonumber \\
+    F_0 &= 0,\quad F_1 = 1 \label{eq:fibonacci}
+\end{align}
+由式 \eqref{eq:fibonacci} 可知……
+\end{lstlisting}
+
+本模板正文采用 1.5 倍行距。行间公式上下的空白由 \verb!\abovedisplayskip!、\verb!\belowdisplayskip! 及其 \verb!short! 版本控制；默认情况下，\verb!setspace! 也会按行距比例放大这些空白。模板已关闭这项额外放大，因此正文仍保持 1.5 倍行距，而公式周围使用正常的行间距。这里的 \verb!short! 版本取决于公式前的文字行是否较短，并非分别对应单行和多行公式。若需自定义间距，可在导言区调整这四个长度；不建议设置负的上方间距，以免公式与前文重叠。这是排版间距设置，不是 Ubuntu 或 VS Code 导致的问题。
+
 \sect{交叉引用}
 
 用 \verb!\label! 命令在适当的位置定义标签后，即可用 \verb!\ref! 命令引用，如：本文第 \ref{chap:模板使用说明} 章的内容在第 \pageref{chap:模板使用说明} - \pageref{chap:模板使用说明:end} 页。
